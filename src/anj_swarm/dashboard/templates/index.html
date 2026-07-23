@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANJ Agent Swarm Dashboard</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <header class="glass-header">
+        <h1>ANJ Agent Swarm <span class="badge pulse">Live</span></h1>
+        <div class="tabs">
+            <button class="active">Live Swarm</button>
+            <button>Metrics & Tokens</button>
+            <button>Logs & History</button>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <section class="panel glass-panel" id="graph-panel">
+            <h2>Agent Graph</h2>
+            <div id="d3-graph-container"></div>
+        </section>
+
+        <section class="panel glass-panel" id="status-panel">
+            <h2>Swarm Status</h2>
+            <div id="status-content">
+                <div class="stat-card">
+                    <span class="stat-label">Active Agents</span>
+                    <span class="stat-value" id="active-agents-count">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Events Processed</span>
+                    <span class="stat-value" id="events-count">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Current Task</span>
+                    <span class="stat-value text-scroll" id="current-task">Waiting...</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel glass-panel span-2" id="stream-panel">
+            <h2>Message Stream</h2>
+            <div id="log-stream" class="terminal-window"></div>
+        </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

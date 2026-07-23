@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANJ Agent Swarm Dashboard</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <header class="glass-header">
+        <h1>ANJ Agent Swarm <span class="badge pulse">Live</span></h1>
+        <div class="tabs">
+            <button class="tab-btn active" data-target="tab-live-swarm">Live Swarm</button>
+            <button class="tab-btn" data-target="tab-metrics">Metrics & Tokens</button>
+            <button class="tab-btn" data-target="tab-logs">Logs & History</button>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- TAB 1: Live Swarm -->
+        <div id="tab-live-swarm" class="tab-content active-tab">
+            <section class="panel glass-panel" id="graph-panel">
+                <h2>Agent Graph</h2>
+                <div id="d3-graph-container"></div>
+            </section>
+
+            <section class="panel glass-panel" id="status-panel">
+                <h2>Swarm Status</h2>
+                <div id="status-content">
+                    <div class="stat-card">
+                        <span class="stat-label">Active Agents</span>
+                        <span class="stat-value" id="active-agents-count">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Events Processed</span>
+                        <span class="stat-value" id="events-count">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Current Task</span>
+                        <span class="stat-value text-scroll" id="current-task">Waiting...</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel glass-panel span-2" id="stream-panel">
+                <h2>Message Stream</h2>
+                <div id="log-stream" class="terminal-window"></div>
+            </section>
+        </div>
+
+        <!-- TAB 2: Metrics & Tokens -->
+        <div id="tab-metrics" class="tab-content">
+            <section class="panel glass-panel span-2">
+                <h2>GPU Monitor</h2>
+                <div id="gpu-metrics-container" style="display: flex; gap: 2rem; padding: 2rem; align-items: center; justify-content: center;">
+                    <div style="text-align: center;">
+                        <h3 id="gpu-name" style="color: var(--accent); margin-bottom: 1rem;">Loading...</h3>
+                        <div class="stat-card">
+                            <span class="stat-label">VRAM Usage</span>
+                            <span class="stat-value"><span id="gpu-mem-used">0</span> / <span id="gpu-mem-total">0</span> MB</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Core Utilization</span>
+                        <span class="stat-value" id="gpu-util">0%</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 3: Logs & History -->
+        <div id="tab-logs" class="tab-content">
+            <section class="panel glass-panel span-2">
+                <h2>Historical Session Logs</h2>
+                <div id="history-list" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/static/js/app.js?v=3"></script>
+</body>
+</html>
