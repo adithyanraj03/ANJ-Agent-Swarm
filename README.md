@@ -114,7 +114,7 @@ anj-swarm run "Develop a high-performance Python port scanner that uses asyncio 
 
 ## License
 
-This project is released under the [MIT License](LICENSE), suitable for both academic and commercial use.
+This project is released under the [GPLv3.0 License](LICENSE), suitable for both academic and commercial use.
 
 ## Contact
 
